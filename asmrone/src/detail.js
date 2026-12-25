@@ -14,9 +14,10 @@ function execute(url) {
     (w.vas || []).forEach(function (v) {
         genres.push({ title: "CV: " + v.name, input: filter("va", v.name), script: "search.js" });
     });
-    let tags = (w.tags || []).map(function (t) {
+    // App does not render `tags`, so work tags go into genres too.
+    (w.tags || []).forEach(function (t) {
         let en = t.i18n && t.i18n["en-us"] ? t.i18n["en-us"].name : "";
-        return { title: en || t.name, input: filter("tag", t.name), script: "search.js" };
+        genres.push({ title: en || t.name, input: filter("tag", t.name), script: "search.js" });
     });
 
     let detail = w.source_id + "<br>Circle: " + w.name +
@@ -37,7 +38,6 @@ function execute(url) {
         format: "album",
         ongoing: false,
         nsfw: !!w.nsfw,
-        tags: tags,
         genres: genres
     });
 }

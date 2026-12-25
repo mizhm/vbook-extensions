@@ -7,8 +7,13 @@ function execute() {
     ];
     let response = fetch(BASE_URL + "/tags");
     if (!response.ok) return Response.success(genres);
-    response.html().select("#main a.tag-cloud-link").forEach(function (a) {
-        genres.push({ title: a.text(), input: a.attr("href"), script: "search.js" });
+    // A tag can sit under several letters.
+    let seen = {};
+    response.html().select("a.nt-pill").forEach(function (a) {
+        let href = a.attr("href");
+        if (seen[href]) return;
+        seen[href] = true;
+        genres.push({ title: a.select(".nt-name").text(), input: href, script: "search.js" });
     });
     return Response.success(genres);
 }

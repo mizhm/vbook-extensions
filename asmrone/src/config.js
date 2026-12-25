@@ -1,7 +1,7 @@
 let BASE_URL = "https://asmr.one";
 try {
     if (DOMAIN) {
-        BASE_URL = DOMAIN;
+        BASE_URL = DOMAIN.replace(/\/+$/, "");
     }
 } catch (error) {
 }
@@ -10,7 +10,9 @@ let API_URL = BASE_URL.replace(/^(https?:\/\/)(www\.)?/, "$1api.");
 let API_HEADERS = { "Referer": "https://www.asmr.one/", "Origin": "https://www.asmr.one" };
 
 function normalizeUrl(url) {
-    return url.replace(/^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n?]+)/img, BASE_URL);
+    if (url.indexOf("//") === 0) url = "https:" + url;
+    if (url.charAt(0) === "/") url = BASE_URL + url;
+    return url.replace(/^(?:https?:\/\/)?[^\/?#]+/i, BASE_URL);
 }
 
 function apiGet(path) {

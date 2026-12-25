@@ -1,13 +1,15 @@
 let BASE_URL = "https://www.asmrgay.com";
 try {
     if (DOMAIN) {
-        BASE_URL = DOMAIN;
+        BASE_URL = DOMAIN.replace(/\/+$/, "");
     }
 } catch (error) {
 }
 
 function normalizeUrl(url) {
-    return url.replace(/^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n?]+)/img, BASE_URL);
+    if (url.indexOf("//") === 0) url = "https:" + url;
+    if (url.charAt(0) === "/") url = BASE_URL + url;
+    return url.replace(/^(?:https?:\/\/)?[^\/?#]+/i, BASE_URL);
 }
 
 // OpenList JSON API: POST /api/fs/<action>; returns `data` or null.

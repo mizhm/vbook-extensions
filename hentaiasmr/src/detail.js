@@ -6,7 +6,6 @@ function execute(url) {
     let doc = response.html();
 
     let cv = doc.select("#video-actors a").map(function (a) { return a.text(); }).join(", ");
-    let desc = doc.select(".video-description .desc").first();
     // App does not render `tags`, so categories and tags all go into genres.
     let genres = doc.select(".tags-list a").map(function (a) {
         return { title: a.text(), input: a.attr("href"), script: "search.js" };
@@ -16,7 +15,7 @@ function execute(url) {
         name: doc.select("h2.entry-title").text(),
         author: cv,
         cover: doc.select("meta[itemprop=thumbnailUrl]").attr("content"),
-        description: desc ? desc.html() : "",
+        description: doc.select(".video-description .desc").first().html(),
         detail: "CV: " + cv + "<br>" + doc.select("#video-date").text(),
         url: url,
         type: "audio",

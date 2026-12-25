@@ -16,7 +16,7 @@ function execute(query, page) {
     let items = [];
     doc.select("li.site-archive-post").forEach(function (el) {
         let a = el.select("h2.entry-title a").first();
-        if (!a) return;
+        if (!a.attr("href")) return;
         let cv = "";
         el.select("p").forEach(function (p) {
             if (p.text().indexOf("CV:") === 0) cv = p.text();

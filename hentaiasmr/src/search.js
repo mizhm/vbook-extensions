@@ -21,7 +21,7 @@ function execute(query, page) {
     let items = [];
     doc.select("article.loop-video").forEach(function (el) {
         let a = el.select("a").first();
-        if (!a) return;
+        if (!a.attr("href")) return;
         items.push({
             name: a.attr("title") || el.select(".entry-header").text(),
             link: a.attr("href"),

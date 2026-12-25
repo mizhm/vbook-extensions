@@ -29,6 +29,9 @@ function execute(data) {
             error = response.json().error;
         } catch (e) {
         }
+        if (error === "verification_required") {
+            return Response.error("Web yêu cầu xác minh: mở asmrchive.moe bằng trình duyệt trong app, phát thử một bài để xác minh rồi quay lại");
+        }
         return Response.error(error === "captcha_required" ? "Web đang yêu cầu captcha (chống spam), thử lại sau ít phút" : "Không lấy được quyền phát (HTTP " + response.status + " " + error + ")");
     }
 

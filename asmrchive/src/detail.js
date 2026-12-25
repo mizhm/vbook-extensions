@@ -18,7 +18,7 @@ function execute(url) {
         type: "audio",
         format: "audio",
         ongoing: false,
-        nsfw: !!meta.isMature,
+        nsfw: true, // the site rarely flags its uploads, and the app blurs covers by this field
         genres: [{
             title: "Kênh: " + meta.artist,
             input: "/api/browse/" + meta.parentPath.split("/").map(encodeURIComponent).join("/"),

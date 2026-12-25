@@ -1,7 +1,7 @@
 let BASE_URL = "https://japaneseasmr.com";
 try {
     if (DOMAIN) {
-        BASE_URL = DOMAIN;
+        BASE_URL = DOMAIN.replace(/\/+$/, "");
     }
 } catch (error) {
 }
@@ -10,6 +10,8 @@ let MEDIA_HEADERS = { "Referer": BASE_URL + "/" };
 
 // WordPress post URLs end with "/"; the app strips it.
 function normalizeUrl(url) {
-    url = url.replace(/^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n?]+)/img, BASE_URL);
+    if (url.indexOf("//") === 0) url = "https:" + url;
+    if (url.charAt(0) === "/") url = BASE_URL + url;
+    url = url.replace(/^(?:https?:\/\/)?[^\/?#]+/i, BASE_URL);
     return /\/$/.test(url) ? url : url + "/";
 }
