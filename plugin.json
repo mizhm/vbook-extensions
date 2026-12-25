@@ -188,7 +188,7 @@
       "icon": "https://raw.githubusercontent.com/mizhm/vbook-extensions/main/asmr18/icon.png",
       "name": "ASMR+18",
       "author": "mizhm",
-      "version": 3,
+      "version": 4,
       "source": "https://asmr18.fans",
       "regexp": "(https?://)?(www\\.)?asmr18\\.fans/(boys|girls|allages)/rj\\d+/?",
       "description": "Nghe ASMR / drama CD tiếng Nhật (DLsite) từ asmr18.fans",
