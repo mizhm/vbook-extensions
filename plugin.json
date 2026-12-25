@@ -164,12 +164,12 @@
       "icon": "https://raw.githubusercontent.com/mizhm/vbook-extensions/main/frostedsakura/icon.png",
       "name": "Frostedsakura Stash",
       "author": "mizhm",
-      "version": 1,
+      "version": 3,
       "source": "https://stash.frostedsakura.my.id",
       "regexp": "(https?://)?stash\\.frostedsakura\\.my\\.id/[^@/][^/]*/.+",
       "description": "Kho ASMR / stream VTuber trên stash.frostedsakura.my.id (OpenList)",
       "locale": "en",
-      "type": "audio"
+      "type": "video"
     },
     {
       "path": "https://raw.githubusercontent.com/mizhm/vbook-extensions/main/hentaiasmr/plugin.zip",
